@@ -1,4 +1,4 @@
-resource "volterra_securemesh_site_v2" "smv2-azure-tf-one" {
+resource "f5xc_securemesh_site_v2" "smv2-azure-tf-one" {
   name      = "smv2-azure-tf-one"
   namespace = "system"
 

@@ -1,4 +1,4 @@
-resource "volterra_securemesh_site_v2" "smv2-gcp-tf-one" {
+resource "f5xc_securemesh_site_v2" "smv2-gcp-tf-one" {
   name      = "smv2-gcp-tf-one"
   namespace = "system"
 

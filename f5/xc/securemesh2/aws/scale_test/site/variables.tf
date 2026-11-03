@@ -71,7 +71,7 @@ variable "operating_system_version" {
   default = ""
 }
 
-variable "volterra_software_version" {
+variable "f5xc_software_version" {
   type    = string
   default = ""
 }

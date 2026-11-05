@@ -21,5 +21,5 @@ module "aws-node" {
   aws_sg_allow_slo_traffic  = var.aws_sg_allow_slo_traffic
   aws_sg_allow_sli_traffic  = var.aws_sg_allow_sli_traffic
   
-  f5xc_registration_token   = terraform_data.token.input
+  f5xc_registration_token   = f5xc_token.token.content
 }

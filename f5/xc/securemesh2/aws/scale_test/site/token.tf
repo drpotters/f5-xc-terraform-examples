@@ -1,23 +1,16 @@
-resource "restapi_object" "token" {
-  id_attribute = "metadata/name"
-  path         = "/register/namespaces/system/tokens"
-  data         = jsonencode({
-    "metadata": {
-      "name": var.f5xc_cluster_name,
-      "namespace": "system"
-    }
-    "spec": {
-      "type": "JWT",
-      "site_name": var.f5xc_cluster_name
-    }
-  })
-  depends_on = [ restapi_object.site ]
-}
+resource "f5xc_token" "token" {
+  name      = var.f5xc_cluster_name
+  namespace = "system"
+  type      = "JWT"
+  site_name = var.f5xc_cluster_name
 
-resource "terraform_data" "token" {
-  input      = regex("content:(\\S+)", restapi_object.token.api_data.spec)[0]
+  depends_on = [f5xc_securemesh_site_v2.site]
+
+  lifecycle {
+    replace_triggered_by = [f5xc_securemesh_site_v2.site.uid]
+  }
 }
 
 output "token" {
-  value = terraform_data.token.input
+  value = f5xc_token.token.content
 }

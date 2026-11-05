@@ -4,9 +4,9 @@ terraform {
       source  = "hashicorp/aws"
       version = ">= 5.56.1"
     }    
-    restapi = {
-      source = "Mastercard/restapi"
-      version = "1.19.1"
+    f5xc = {
+      source  = "F5Networks/f5xc"
+      version = ">= 1.0.0"
     }
   }
 }

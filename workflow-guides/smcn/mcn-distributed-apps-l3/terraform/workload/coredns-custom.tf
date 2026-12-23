@@ -2,12 +2,12 @@ resource "kubernetes_config_map_v1_data" "coredns-eks" {
   provider = kubernetes.eks
 
   metadata {
-    name = "coredns"
+    name      = "coredns"
     namespace = "kube-system"
   }
   force = true
 
-  data = tomap({"Corefile" = <<-EOT
+  data = tomap({ "Corefile" = <<-EOT
     .:53 {
         errors
         health {
@@ -33,14 +33,14 @@ resource "kubernetes_config_map_v1_data" "coredns-eks" {
     EOT
   })
 
-  depends_on = [ kubernetes_service.backend, kubernetes_service.app3 ]
+  depends_on = [kubernetes_service.backend, kubernetes_service.app3]
 }
 
 resource "kubernetes_config_map_v1_data" "coredns-custom-aks" {
   provider = kubernetes.aks
 
   metadata {
-    name = "coredns-custom"
+    name      = "coredns-custom"
     namespace = "kube-system"
   }
 
@@ -52,7 +52,7 @@ resource "kubernetes_config_map_v1_data" "coredns-custom-aks" {
         }
         EOT
       }) */
-  data = tomap({"${local.name}.override" = <<-EOT
+  data = tomap({ "${local.name}.override" = <<-EOT
     hosts {
       ${local.aws_service_endpoint_ip} backend.demo.internal
         fallthrough
@@ -60,5 +60,5 @@ resource "kubernetes_config_map_v1_data" "coredns-custom-aks" {
       EOT
   })
 
-  depends_on = [ kubernetes_service.backend ]
+  depends_on = [kubernetes_service.backend]
 }

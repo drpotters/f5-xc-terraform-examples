@@ -98,9 +98,9 @@ variable "azure_client_id" {
 
 variable "azure_client_secret" {
   description = "Optional. Azure Client Secret"
-  type      = string
-  sensitive = true
-  default   = null
+  type        = string
+  sensitive   = true
+  default     = null
 }
 
 #------------------------------------------------

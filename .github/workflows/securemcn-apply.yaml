@@ -205,8 +205,8 @@ jobs:
       TF_API_TOKEN: ${{ secrets.TF_API_TOKEN }} 
       TF_CLOUD_ORGANIZATION: ${{ secrets.TF_CLOUD_ORGANIZATION }} 
       TF_CLOUD_WORKSPACE_SECUREMCN_XC_CONFIG: ${{ needs.apply_variables.outputs.TF_CLOUD_WORKSPACE_SECUREMCN_XC_CONFIG }}
-      VOLT_API_URL: ${{ secrets.XC_API_URL }}
-      VOLT_API_P12_FILE: ${{ secrets.XC_API_P12_FILE }}
+      F5XCProvider_URL: ${{ secrets.XC_API_URL }}
+      F5XCProvider_API_P12_FILE: ${{ secrets.XC_API_P12_FILE }}
       VES_P12_PASSWORD: ${{ secrets.XC_P12_PASSWORD }}
     outputs:
       xc_virtual_site: ${{ steps.output_vars.outputs.xc_virtual_site }}
@@ -227,7 +227,7 @@ jobs:
         id: backend
         run: |
           echo "${{secrets.XC_API_P12_FILE}}" | base64 -d > api.p12
-          echo VOLT_API_P12_FILE="$PWD/api.p12" >> "$GITHUB_ENV"
+          echo F5XCProvider_API_P12_FILE="$PWD/api.p12" >> "$GITHUB_ENV"
 
           cat > backend.tf << EOF
           terraform {
@@ -702,7 +702,7 @@ jobs:
       TF_API_TOKEN: ${{ secrets.TF_API_TOKEN }} 
       TF_CLOUD_ORGANIZATION: ${{ secrets.TF_CLOUD_ORGANIZATION }} 
       TF_CLOUD_WORKSPACE_SECUREMCN_GCP_VPC_SITE: ${{ needs.apply_variables.outputs.TF_CLOUD_WORKSPACE_SECUREMCN_GCP_VPC_SITE }}
-      VOLT_API_URL: ${{ secrets.XC_API_URL }}
+      F5XCProvider_URL: ${{ secrets.XC_API_URL }}
       VES_P12_PASSWORD: ${{ secrets.XC_P12_PASSWORD }}
     outputs:
       network_name_inside: ${{ steps.output_vars.outputs.network_name_inside }}
@@ -723,7 +723,7 @@ jobs:
         id: backend
         run: |
           echo "${{secrets.XC_API_P12_FILE}}" | base64 -d > api.p12
-          echo VOLT_API_P12_FILE="$PWD/api.p12" >> "$GITHUB_ENV"
+          echo F5XCProvider_API_P12_FILE="$PWD/api.p12" >> "$GITHUB_ENV"
 
           echo "${{secrets.GOOGLE_CREDENTIALS}}" | base64 -d > gcloud.json
           echo GOOGLE_CLOUD_KEYFILE_JSON="$PWD/gcloud.json" >> "$GITHUB_ENV"
@@ -882,7 +882,7 @@ jobs:
       TF_CLOUD_ORGANIZATION: ${{ secrets.TF_CLOUD_ORGANIZATION }} 
       TF_CLOUD_WORKSPACE_SECUREMCN_WORKLOAD: ${{ needs.apply_variables.outputs.TF_CLOUD_WORKSPACE_SECUREMCN_WORKLOAD }}
       # XC Cloud
-      VOLT_API_URL: ${{ secrets.XC_API_URL }}
+      F5XCProvider_URL: ${{ secrets.XC_API_URL }}
       VES_P12_PASSWORD: ${{ secrets.XC_P12_PASSWORD }}
       # Azure Cloud
       ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
@@ -911,7 +911,7 @@ jobs:
           echo GOOGLE_CLOUD_KEYFILE_JSON="$PWD/gcloud.json" >> "$GITHUB_ENV"
 
           echo "${{secrets.XC_API_P12_FILE}}" | base64 -d > api.p12
-          echo VOLT_API_P12_FILE="$PWD/api.p12" >> "$GITHUB_ENV"
+          echo F5XCProvider_API_P12_FILE="$PWD/api.p12" >> "$GITHUB_ENV"
 
           cat > backend.tf << EOF
           terraform {

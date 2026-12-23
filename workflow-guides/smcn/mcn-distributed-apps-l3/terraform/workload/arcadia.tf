@@ -41,7 +41,7 @@ resource "kubernetes_deployment" "main" {
   provider = kubernetes.eks
 
   metadata {
-    name = "main"
+    name      = "main"
     namespace = kubernetes_namespace.eks-app.metadata.0.name
 
     labels = {
@@ -63,15 +63,15 @@ resource "kubernetes_deployment" "main" {
       }
       spec {
         container {
-          name    = "main"
-          image   = "ghcr.io/drpotters/f5xc-mcn-nc-arcadia-main-php-fpm:latest"
+          name  = "main"
+          image = "ghcr.io/drpotters/f5xc-mcn-nc-arcadia-main-php-fpm:latest"
           env {
             name  = "SKIP_CHOWN"
             value = "1"
           }
-          command = [ "/bin/sh" ]
+          command = ["/bin/sh"]
           // wait 30 seconds for the configmap coredns override to update across the cluster
-          args    = [ "-c", "sleep 30; sudo /php-fpm-use-www-data.sh && sudo php-fpm7.2 -nDOd extension=json.so -d extension=curl.so --fpm-config /etc/php/7.2/fpm/pool.d/www.conf; sudo nginx '-g daemon off;'" ]
+          args = ["-c", "sleep 30; sudo /php-fpm-use-www-data.sh && sudo php-fpm7.2 -nDOd extension=json.so -d extension=curl.so --fpm-config /etc/php/7.2/fpm/pool.d/www.conf; sudo nginx '-g daemon off;'"]
           port {
             container_port = 8080
           }
@@ -88,7 +88,7 @@ resource "kubernetes_deployment" "main" {
         dynamic "image_pull_secrets" {
           for_each = local.use_private_registry ? [1] : []
           content {
-            name  = "repo-secret"
+            name = "repo-secret"
           }
         }
       }
@@ -101,7 +101,7 @@ resource "kubernetes_deployment" "backend" {
   provider = kubernetes.eks
 
   metadata {
-    name = "backend"
+    name      = "backend"
     namespace = kubernetes_namespace.eks-app.metadata.0.name
 
     labels = {
@@ -130,8 +130,8 @@ resource "kubernetes_deployment" "backend" {
             name  = "service_name"
             value = "backend"
           }
-          command = [ "/bin/sh" ]
-          args    = [ "-c", "sudo php-fpm7.2 -nD; sudo nginx '-g daemon off;'" ]
+          command = ["/bin/sh"]
+          args    = ["-c", "sudo php-fpm7.2 -nD; sudo nginx '-g daemon off;'"]
           port {
             container_port = 8080
           }
@@ -140,13 +140,13 @@ resource "kubernetes_deployment" "backend" {
         dynamic "image_pull_secrets" {
           for_each = local.use_private_registry ? [1] : []
           content {
-            name  = "repo-secret"
+            name = "repo-secret"
           }
         }
       }
     }
   }
-  depends_on = [ kubernetes_secret.eks-docker-secret ]
+  depends_on = [kubernetes_secret.eks-docker-secret]
 }
 
 # Azure
@@ -192,7 +192,7 @@ resource "kubernetes_deployment" "app2" {
   provider = kubernetes.aks
 
   metadata {
-    name = "app2"
+    name      = "app2"
     namespace = kubernetes_namespace.aks-app.metadata.0.name
 
     labels = {
@@ -214,14 +214,14 @@ resource "kubernetes_deployment" "app2" {
       }
       spec {
         container {
-          name    = "api"
-          image   = "ghcr.io/drpotters/f5xc-mcn-nc-arcadia-app2-php-fpm:latest"
+          name  = "api"
+          image = "ghcr.io/drpotters/f5xc-mcn-nc-arcadia-app2-php-fpm:latest"
           env {
             name  = "SKIP_CHOWN"
             value = "1"
           }
-          command = [ "/bin/sh" ]
-          args    = [ "-c", "sudo /php-fpm-use-www-data.sh && sudo php-fpm7.2 -nDOd extension=json.so -d extension=curl.so --fpm-config /etc/php/7.2/fpm/pool.d/www.conf; sudo nginx '-g daemon off;'" ]
+          command = ["/bin/sh"]
+          args    = ["-c", "sudo /php-fpm-use-www-data.sh && sudo php-fpm7.2 -nDOd extension=json.so -d extension=curl.so --fpm-config /etc/php/7.2/fpm/pool.d/www.conf; sudo nginx '-g daemon off;'"]
           port {
             container_port = 8080
           }
@@ -237,7 +237,7 @@ resource "kubernetes_deployment" "app2" {
         dynamic "image_pull_secrets" {
           for_each = local.use_private_registry ? [1] : []
           content {
-            name  = "repo-secret"
+            name = "repo-secret"
           }
         }
       }
@@ -257,7 +257,7 @@ resource "kubernetes_namespace" "gke-app" {
     name = local.namespace
   }
 
-  depends_on = [ kubernetes_cluster_role_binding_v1.f5xc-sa-binding ]
+  depends_on = [kubernetes_cluster_role_binding_v1.f5xc-sa-binding]
 }
 
 resource "kubernetes_cluster_role_v1" "f5xc-sa" {
@@ -269,8 +269,8 @@ resource "kubernetes_cluster_role_v1" "f5xc-sa" {
 
   rule {
     api_groups = [""]
-    resources = ["endpoints", "nodes", "nodes/proxy", "namespaces", "pods", "services"]
-    verbs = ["get", "list", "watch"]
+    resources  = ["endpoints", "nodes", "nodes/proxy", "namespaces", "pods", "services"]
+    verbs      = ["get", "list", "watch"]
   }
 }
 
@@ -278,13 +278,13 @@ resource "kubernetes_cluster_role_binding_v1" "f5xc-sa-binding" {
   provider = kubernetes.gke
 
   metadata {
-      name = "f5xc-sa-binding"
+    name = "f5xc-sa-binding"
   }
 
   role_ref {
-      api_group = "rbac.authorization.k8s.io"
-      kind = "ClusterRole"
-      name = "cluster-admin"
+    api_group = "rbac.authorization.k8s.io"
+    kind      = "ClusterRole"
+    name      = "cluster-admin"
   }
   subject {
     kind = "ServiceAccount"
@@ -308,8 +308,8 @@ resource "kubernetes_secret" "gke-docker-secret" {
         "${local.registry_server}" = {
           "username" = local.registry_username
           "password" = local.registry_password
-          "email" = local.registry_email
-          "auth" = base64encode("${local.registry_username}:${local.registry_password}")
+          "email"    = local.registry_email
+          "auth"     = base64encode("${local.registry_username}:${local.registry_password}")
         }
       }
     })
@@ -320,9 +320,9 @@ resource "kubernetes_secret" "gke-docker-secret" {
 
 resource "kubernetes_deployment" "app3" {
   provider = kubernetes.gke
-  
+
   metadata {
-    name = "app3"
+    name      = "app3"
     namespace = kubernetes_namespace.gke-app.metadata[0].name
 
     labels = {
@@ -344,8 +344,8 @@ resource "kubernetes_deployment" "app3" {
       }
       spec {
         container {
-          name    = "app3"
-          image   = "ghcr.io/drpotters/f5xc-mcn-nc-arcadia-app3-php-fpm:latest"
+          name  = "app3"
+          image = "ghcr.io/drpotters/f5xc-mcn-nc-arcadia-app3-php-fpm:latest"
           env {
             name  = "SKIP_CHOWN"
             value = "1"
@@ -370,7 +370,7 @@ resource "kubernetes_deployment" "app3" {
         dynamic "image_pull_secrets" {
           for_each = local.use_private_registry ? [1] : []
           content {
-            name  = "repo-secret"
+            name = "repo-secret"
           }
         }
       }

@@ -37,7 +37,7 @@
 
   | **Name**              | **Type**    | **Description**                                                                |
   | --------------------- | ----------- | ------------------------------------------------------------------------------ |
-  | VOLT_API_P12_FILE     | Environment | Your F5XC API certificate. Set this to **api.p12**                             |
+  | F5XCProvider_API_P12_FILE     | Environment | Your F5XC API certificate. Set this to **api.p12**                             |
   | VES_P12_PASSWORD      | Environment | Set this to the password you supplied when creating your F5 XC API certificate |
   | tf_cloud_organization | Terraform   | Your Terraform Cloud Organization name                                         |
 

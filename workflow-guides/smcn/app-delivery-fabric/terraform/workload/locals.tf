@@ -1,9 +1,9 @@
 locals {
-  name       = ("" != var.prefix) ? format("%s-%s", var.prefix, var.name) : var.name
-  namespace  = ("" != var.namespace) ? var.namespace : local.name
+  name          = ("" != var.prefix) ? format("%s-%s", var.prefix, var.name) : var.name
+  namespace     = ("" != var.namespace) ? var.namespace : local.name
   eks_namespace = (local.create_eks_namespace) ? element(kubernetes_namespace.eks_namespace, 0).metadata.0.name : local.namespace
   aks_namespace = (local.create_aks_namespace) ? element(kubernetes_namespace.aks_namespace, 0).metadata.0.name : local.namespace
-  xc_namespace  = (local.create_xc_namespace) ? element(volterra_namespace.xc, 0).name : local.namespace
+  xc_namespace  = (local.create_xc_namespace) ? element(f5xc_namespace.xc, 0).name : local.namespace
 
   create_aks_namespace = ("true" == var.create_aks_namespace) ? true : false
   create_eks_namespace = ("true" == var.create_eks_namespace) ? true : false

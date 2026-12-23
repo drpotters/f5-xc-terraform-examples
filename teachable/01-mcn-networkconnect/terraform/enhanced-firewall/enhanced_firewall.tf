@@ -3,52 +3,77 @@ locals {
   enhanced_firewall_policy_namespace = "system"
 }
 
-resource "volterra_enhanced_firewall_policy" "aws_fw_rules" {
+resource "f5xc_enhanced_firewall_policy" "aws_fw_rules" {
   name      = local.enhanced_firewall_policy_name
   namespace = local.enhanced_firewall_policy_namespace
 
-  rule_list {
-    rules {
-      metadata {
-        name = "allow-ingress-web"
-      }
+  rule_choice = {
+    rule_list = {
+      rules = [
+        {
+          metadata = {
+            name = "allow-ingress-web"
+          }
 
-      all_sources = true
-      allow       = true
+          action_choice = {
+            allow = true
+          }
 
-      destination_aws_vpc_ids {
-        vpc_id = [ var.aws_vpc_id ]
-      }
+          source_choice = {
+            all_sources = true
+          }
 
-      applications {
-        applications = [ "APPLICATION_HTTP", "APPLICATION_HTTPS" ]
-      }
-    }
+          destination_choice = {
+            destination_aws_vpc_ids = {
+              vpc_id = [var.aws_vpc_id]
+            }
+          }
 
-    rules {
-      metadata {
-        name = "allow-egress-all"
-      }
+          traffic_choice = {
+            applications = {
+              applications = ["APPLICATION_HTTP", "APPLICATION_HTTPS"]
+            }
+          }
+        },
+        {
+          metadata = {
+            name = "allow-egress-all"
+          }
 
-      all_destinations = true
-      allow            = true
+          action_choice = {
+            allow = true
+          }
 
-      source_aws_vpc_ids {
-        vpc_id = [ var.aws_vpc_id ]
-      }
-    }
+          source_choice = {
+            source_aws_vpc_ids = {
+              vpc_id = [var.aws_vpc_id]
+            }
+          }
 
-    rules {
-      all_sources = true
-      deny        = true
+          destination_choice = {
+            all_destinations = true
+          }
+        },
+        {
+          metadata = {
+            name = "deny-other"
+          }
 
-      metadata {
-        name = "deny-other"
-      }
+          action_choice = {
+            deny = true
+          }
 
-      destination_aws_vpc_ids {
-        vpc_id = [ var.aws_vpc_id ]
-      }
+          source_choice = {
+            all_sources = true
+          }
+
+          destination_choice = {
+            destination_aws_vpc_ids = {
+              vpc_id = [var.aws_vpc_id]
+            }
+          }
+        },
+      ]
     }
   }
 }

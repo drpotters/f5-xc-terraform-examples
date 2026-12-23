@@ -19,7 +19,7 @@ variable "ssh_key" {
 #XC
 variable "xc_tenant" {
   type        = string
-  description = "Your F5 XC tenant name" 
+  description = "Your F5 XC tenant name"
 }
 
 variable "api_url" {
@@ -52,7 +52,7 @@ variable "xc_data_guard" {
 
 #XC AI/ML Settings for MUD, APIP - NOTE: Only set if using AI/ML settings from the shared namespace
 variable "xc_app_type" {
-  type        = list
+  type        = list(any)
   description = "Set Apptype for shared AI/ML"
   default     = null
 }
@@ -163,7 +163,7 @@ variable "jwt_val_report" {
 variable "jwks" {
   type        = string
   description = "JWK for validation"
-  default     = "app_domain" 
+  default     = "app_domain"
 }
 
 variable "iss_claim" {
@@ -186,16 +186,16 @@ variable "val_period_enable" {
 
 #XC Bot Defense
 variable "xc_bot_def" {
-  type = string
+  type        = string
   description = "Enable XC Bot Defense"
-  default = "false"
+  default     = "false"
 }
 
 #XC DDoS Protection
 variable "xc_ddos_pro" {
-  type = string
+  type        = string
   description = "Enable XC DDoS Protection"
-  default = "false"
+  default     = "false"
 }
 
 #XC Malicious User Detection
@@ -237,7 +237,7 @@ variable "serviceport" {
   default     = ""
 }
 
-variable user_site {
+variable "user_site" {
   type        = string
   description = "Whether site is owned by user of F5 XC."
   default     = "false"
@@ -285,9 +285,9 @@ variable "azure_service_principal_appid" {
 
 variable "azure_service_principal_password" {
   description = "Azure Client Secret"
-  type      = string
-  sensitive = true
-  default   = null
+  type        = string
+  sensitive   = true
+  default     = null
 }
 
 variable "azure_xc_machine_type" {

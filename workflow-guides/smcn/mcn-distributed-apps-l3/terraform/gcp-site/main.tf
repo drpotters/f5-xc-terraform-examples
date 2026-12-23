@@ -1,17 +1,17 @@
 terraform {
-  required_version = ">= 0.14.5"
+  required_version = ">= 1.4.0"
   required_providers {
     google = {
-      source  = "hashicorp/google"
+      source = "hashicorp/google"
     }
-    volterra = {
-      source  = "volterraedge/volterra"
-      version = ">=0.11.26"
+    f5xc = {
+      source  = "F5Networks/f5xc"
+      version = ">= 1.0.0"
     }
   }
 }
 
-provider "volterra" {
+provider "f5xc" {
   api_p12_file = var.xc_api_p12_file
   url          = var.xc_api_url
 }

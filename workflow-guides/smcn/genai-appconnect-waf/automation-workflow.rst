@@ -79,7 +79,7 @@ Terraform Cloud
    +------------------------------------------+--------------+------------------------------------------------------+
    | VES_P12_PASSWORD                         | Environment  | Password set while creating F5XC API certificate     |
    +------------------------------------------+--------------+------------------------------------------------------+
-   | VOLT_API_P12_FILE                        | Environment  | Your F5XC API certificate. Set this to **api.p12**   |
+   | F5XCProvider_API_P12_FILE                | Environment  | Your F5XC API certificate. Set this to **api.p12**   |
    +------------------------------------------+--------------+------------------------------------------------------+
    | ssh_key                                  | TERRAFORM    | Your ssh key for accessing the created resources     |
    +------------------------------------------+--------------+------------------------------------------------------+

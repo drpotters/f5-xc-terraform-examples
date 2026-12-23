@@ -27,7 +27,7 @@ resource "kubernetes_deployment" "bookinfo_details" {
   provider = kubernetes.aks
 
   metadata {
-    name = "details-v1"
+    name      = "details-v1"
     namespace = local.aks_namespace
 
     labels = {
@@ -53,8 +53,8 @@ resource "kubernetes_deployment" "bookinfo_details" {
       spec {
         service_account_name = "bookinfo-details"
         container {
-          name    = "details"
-          image   = "docker.io/istio/examples-bookinfo-details-v1:1.19.1"
+          name              = "details"
+          image             = "docker.io/istio/examples-bookinfo-details-v1:1.19.1"
           image_pull_policy = "IfNotPresent"
           port {
             container_port = 9080
@@ -74,7 +74,7 @@ resource "kubernetes_service" "bookinfo_details" {
     labels = {
       app     = "details"
       service = "details"
-    
+
     }
   }
   spec {

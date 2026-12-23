@@ -174,8 +174,8 @@ variable "aws_cloud_credentials_tenant" {
 
 variable "direct_connect" {
   description = "Direct Connect feature configuration."
-  type = string
-  default = ""
+  type        = string
+  default     = ""
 }
 
 #-----------------------------------------------------------
@@ -184,14 +184,14 @@ variable "direct_connect" {
 
 variable "egress_nat_gw" {
   description = "Egress site traffic will be routed through an Network Address Translation(NAT) Gateway."
-  type = string
-  default = ""
+  type        = string
+  default     = ""
 }
 
 variable "egress_virtual_private_gateway" {
   description = "Egress site traffic will be routed through an Virtual Private Gateway."
-  type = string
-  default = ""
+  type        = string
+  default     = ""
 }
 
 #-----------------------------------------------------------
@@ -206,8 +206,8 @@ variable "enable_internet_vip" {
 
 variable "allowed_vip_port" {
   description = "Allowed VIP Port Configuration for Outside Network."
-  type = string
-  default = ""
+  type        = string
+  default     = ""
 }
 
 #-----------------------------------------------------------
@@ -216,8 +216,8 @@ variable "allowed_vip_port" {
 
 variable "log_receiver" {
   description = "Select log receiver for logs streaming."
-  type = string
-  default = ""
+  type        = string
+  default     = ""
 }
 
 #-----------------------------------------------------------
@@ -248,8 +248,8 @@ variable "create_aws_vpc" {
 
 variable "custom_security_group" {
   description = "With this option, ingress and egress traffic will be controlled via security group ids."
-  type = string
-  default = ""
+  type        = string
+  default     = ""
 }
 
 #-----------------------------------------------------------
@@ -347,14 +347,14 @@ variable "apply_action_ignore_on_update" {
 
 variable "dc_cluster_group_inside_vn" {
   description = "This site is member of dc cluster group connected via inside network."
-  type = string
-  default = ""
+  type        = string
+  default     = ""
 }
 
 variable "dc_cluster_group_outside_vn" {
   description = "This site is member of dc cluster group connected via outside network."
-  type = string
-  default = ""
+  type        = string
+  default     = ""
 }
 
 #-----------------------------------------------------------
@@ -385,14 +385,14 @@ variable "global_network_connections_list" {
   description = "Global network connections."
   type = list(object({
     sli_to_global_dr = optional(object({
-      global_vn  = object({
+      global_vn = object({
         name      = string
         namespace = optional(string)
         tenant    = optional(string)
       })
     }))
     slo_to_global_dr = optional(object({
-      global_vn  = object({
+      global_vn = object({
         name      = string
         namespace = optional(string)
         tenant    = optional(string)
@@ -410,7 +410,7 @@ variable "inside_static_route_list" {
   description = "List of Inside Static routes."
   type = list(object({
     custom_static_route = optional(object({
-      attrs = optional(list(string))
+      attrs  = optional(list(string))
       labels = optional(string)
       nexthop = optional(object({
         interface = optional(object({
@@ -448,7 +448,7 @@ variable "outside_static_route_list" {
   description = "List of Outside Static routes."
   type = list(object({
     custom_static_route = optional(object({
-      attrs = optional(list(string))
+      attrs  = optional(list(string))
       labels = optional(string)
       nexthop = optional(object({
         interface = optional(object({
@@ -515,7 +515,7 @@ variable "sm_connection_public_ip" {
   type        = string
   default     = ""
 }
- 
+
 # TODO: AWS TGW Settings
 # default_storage
 # storage_class_list 

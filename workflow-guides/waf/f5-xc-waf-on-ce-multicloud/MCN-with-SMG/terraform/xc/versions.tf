@@ -1,9 +1,10 @@
 terraform {
-  required_version = ">= 0.14.0"  
+  required_version = ">= 1.4.0"
+
   required_providers {
-    volterra = {
-      source = "volterraedge/volterra"
-      version = ">= 0.11.34"
+    f5xc = {
+      source  = "F5Networks/f5xc"
+      version = ">= 1.0.0"
     }
 
     google = {

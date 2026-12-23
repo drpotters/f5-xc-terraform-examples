@@ -66,7 +66,7 @@ data "aws_network_interface" "xc_public_nic" {
 #------------------------------------------------
 
 data "azurerm_kubernetes_cluster" "aks" {
-  name                =  ("" != local.aks_cluster_name) ? local.aks_cluster_name : format("%s-aks-cluster", local.name)
+  name                = ("" != local.aks_cluster_name) ? local.aks_cluster_name : format("%s-aks-cluster", local.name)
   resource_group_name = local.azure_resource_group_name
 }
 

@@ -43,38 +43,38 @@ module "outside" {
       subnet_ip             = local.proxy_cidr
       subnet_region         = local.gcpRegion
       subnet_private_access = false
-      purpose = "REGIONAL_MANAGED_PROXY"
-      role = "ACTIVE"
+      purpose               = "REGIONAL_MANAGED_PROXY"
+      role                  = "ACTIVE"
     }
   ]
   firewall_rules = [
     {
-      name		= format("%s-allow-proxy-subnet-ingress", local.name)
-      direction		= "INGRESS"
-      ranges		= [ local.slo_cidr ]
+      name      = format("%s-allow-proxy-subnet-ingress", local.name)
+      direction = "INGRESS"
+      ranges    = [local.slo_cidr]
       allow = [{
         protocol = "all"
-        ports = []
+        ports    = []
       }]
     },
     {
-      name		= format("%s-allow-remote-internal-networks-ingress", local.name)
-      direction		= "INGRESS"
-      ranges		= local.allowed_remote_networks_cidr
+      name      = format("%s-allow-remote-internal-networks-ingress", local.name)
+      direction = "INGRESS"
+      ranges    = local.allowed_remote_networks_cidr
       allow = [{
         protocol = "all"
-        ports = []
-      }]      
+        ports    = []
+      }]
     },
     {
-      name		= format("%s-allow-health-checks", local.name)
-      direction		= "INGRESS"
+      name      = format("%s-allow-health-checks", local.name)
+      direction = "INGRESS"
       // Health Check sources for External and Global LB resources
-      ranges		= local.allowed_health_check_sources
+      ranges = local.allowed_health_check_sources
       allow = [{
         protocol = "all"
-        ports = []
-      }]         
+        ports    = []
+      }]
     }
 
   ]

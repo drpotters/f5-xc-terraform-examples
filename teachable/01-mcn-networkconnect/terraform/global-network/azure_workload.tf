@@ -1,14 +1,5 @@
-
-
-data "template_file" "az_init_script" {
-  template = file("init-script.tpl")
-  vars = {
-    workload_name = format("AZURE-%s", local.workload_name)
-  }
-}
-
 data "azurerm_subnet" "inside" {
-  count = length(var.azure_inside_subnet_names) > 0 ? 1 : 0
+  count                = length(var.azure_inside_subnet_names) > 0 ? 1 : 0
   name                 = element(var.azure_inside_subnet_names, 0)
   virtual_network_name = var.azure_vnet_name
   resource_group_name  = var.azure_rg_name
@@ -87,5 +78,7 @@ resource "azurerm_linux_virtual_machine" "test-vm" {
     storage_account_type = "Standard_LRS"
   }
 
-  user_data = base64encode(data.template_file.az_init_script.rendered)
+  user_data = base64encode(templatefile("init-script.tpl", {
+    workload_name = format("AZURE-%s", local.workload_name)
+  }))
 }

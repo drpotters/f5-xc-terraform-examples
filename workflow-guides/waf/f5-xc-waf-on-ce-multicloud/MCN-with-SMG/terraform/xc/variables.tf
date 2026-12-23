@@ -12,7 +12,7 @@ variable "ssh_key" {
 #XC
 variable "xc_tenant" {
   type        = string
-  description = "Your F5 XC tenant name" 
+  description = "Your F5 XC tenant name"
 }
 
 variable "api_url" {
@@ -37,7 +37,7 @@ variable "xc_waf_blocking" {
 }
 
 variable "gcp_instance_type" {
-  default     = "n1-standard-4"
+  default = "n1-standard-4"
 }
 
 
@@ -70,8 +70,8 @@ variable "azure_service_principal_password" {
 }
 
 variable "azure_xc_machine_type" {
-  type        = string
-  default     = "Standard_D3_v2"
+  type    = string
+  default = "Standard_D3_v2"
 }
 
 variable "GOOGLE_CREDENTIALS" {

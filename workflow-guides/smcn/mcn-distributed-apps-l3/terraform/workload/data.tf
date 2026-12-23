@@ -14,7 +14,7 @@ data "kubernetes_endpoints_v1" "origin-pool-k8s-service" {
   provider = kubernetes.eks
 
   metadata {
-    name = local.aws_service_name
+    name      = local.aws_service_name
     namespace = "nginx-ingress"
   }
 }
@@ -24,7 +24,7 @@ data "kubernetes_endpoints_v1" "origin-pool-k8s-service" {
 #------------------------------------------------
 
 data "azurerm_kubernetes_cluster" "aks" {
-  name                =  ("" != local.aks_cluster_name) ? local.aks_cluster_name : format("%s-aks-cluster", local.name)
+  name                = ("" != local.aks_cluster_name) ? local.aks_cluster_name : format("%s-aks-cluster", local.name)
   resource_group_name = local.azure_resource_group_name
 }
 
@@ -32,7 +32,7 @@ data "kubernetes_service_v1" "api" {
   provider = kubernetes.aks
 
   metadata {
-    name = "app2"
+    name      = "app2"
     namespace = kubernetes_namespace.aks-app.metadata[0].name
   }
   depends_on = [kubernetes_deployment.app2]

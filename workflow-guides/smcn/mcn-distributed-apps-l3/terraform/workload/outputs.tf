@@ -15,14 +15,14 @@ output "azure_ingress_service_port" {
 } */
 
 output "app_url" {
-    description = "App URL"
-    value       = nonsensitive("https://${volterra_http_loadbalancer.lb_https.domains[0]}")
+  description = "App URL"
+  value       = nonsensitive("https://${f5xc_http_loadbalancer.lb_https.domains[0]}")
 }
 output "op_aws_site_name" {
-    description = "AWS site name in the origin pool"
-    value       = local.aws_site_name
+  description = "AWS site name in the origin pool"
+  value       = local.aws_site_name
 }
 output "op_azure_site_name" {
-    description = "Azure site name in the origin pool"
-    value       = local.azure_site_name
+  description = "Azure site name in the origin pool"
+  value       = local.azure_site_name
 }

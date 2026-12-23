@@ -1,9 +1,9 @@
 locals {
-  name         = ("" != var.prefix) ? format("%s-%s", var.prefix, var.name) : var.name
+  name          = ("" != var.prefix) ? format("%s-%s", var.prefix, var.name) : var.name
   resourceOwner = var.resource_owner
   commonLabels = {
-    demo   = ("" != var.prefix) ? format("%s-%s", var.prefix, var.name) : var.name
-    owner  = var.resource_owner
+    demo  = ("" != var.prefix) ? format("%s-%s", var.prefix, var.name) : var.name
+    owner = var.resource_owner
   }
 
   azure_vnet_cidr     = var.azure_vnet_cidr

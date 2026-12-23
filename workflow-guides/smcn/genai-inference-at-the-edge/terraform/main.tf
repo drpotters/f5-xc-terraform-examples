@@ -1,3 +1,3 @@
-provider "volterra" {
-    url   = var.api_url
+provider "f5xc" {
+  url = var.api_url
 }

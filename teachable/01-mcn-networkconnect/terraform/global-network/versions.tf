@@ -1,5 +1,5 @@
 terraform {
-  required_version = ">= 1.0"
+  required_version = ">= 1.4.0"
 
   required_providers {
     tls = {
@@ -10,17 +10,17 @@ terraform {
       source  = "hashicorp/local"
       version = ">=2.5.3"
     }
-    template = {
-      source  = "hashicorp/template"
-      version = ">=2.2.0"
+    random = {
+      source  = "hashicorp/random"
+      version = ">=3.5.0"
     }
     aws = {
       source  = "hashicorp/aws"
       version = ">=6.9.0"
     }
-    volterra = {
-      source  = "volterraedge/volterra"
-      version = ">=0.11.44"
+    f5xc = {
+      source  = "F5Networks/f5xc"
+      version = ">= 1.0.0"
     }
     azurerm = {
       source  = "hashicorp/azurerm"

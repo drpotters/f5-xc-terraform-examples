@@ -25,7 +25,7 @@ resource "kubernetes_service" "main" {
 }
 resource "kubernetes_service" "backend" {
   provider = kubernetes.eks
-  
+
   metadata {
     name      = "backend"
     namespace = kubernetes_namespace.eks-app.metadata.0.name
@@ -56,7 +56,7 @@ resource "kubernetes_service" "app2" {
     name      = "app2"
     namespace = kubernetes_namespace.aks-app.metadata.0.name
     annotations = {
-      "service.beta.kubernetes.io/azure-load-balancer-internal" = "true"
+      "service.beta.kubernetes.io/azure-load-balancer-internal"        = "true"
       "service.beta.kubernetes.io/azure-load-balancer-internal-subnet" = "${local.azure_internal_subnet_name}"
     }
 
@@ -88,7 +88,7 @@ resource "kubernetes_service" "app3" {
     namespace = kubernetes_namespace.gke-app.metadata[0].name
     annotations = {
       "cloud.google.com/neg" = "{\"ingress\": true}"
-      }
+    }
 
     labels = {
       app     = "app3"

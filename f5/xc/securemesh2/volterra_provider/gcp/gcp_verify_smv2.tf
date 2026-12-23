@@ -1,174 +1,209 @@
 resource "f5xc_securemesh_site_v2" "smv2-gcp-tf-one" {
-  name      = "smv2-gcp-tf-one"
-  namespace = "system"
+  name        = "smv2-gcp-tf-one"
+  namespace   = "system"
+  tunnel_type = ["SITE_TO_SITE_TUNNEL_IPSEC_OR_SSL"]
 
-  // One of the arguments from this list "block_all_services blocked_services" must be set
-
-  block_all_services = true
-  tunnel_type        = "SITE_TO_SITE_TUNNEL_IPSEC_OR_SSL"
-  f5_proxy           = true
-
-  enable_ha = true
-  #disable_ha = true
-
-
-  // One of the arguments from this list "log_receiver logs_streaming_disabled" must be set
-  logs_streaming_disabled = true
-
-  load_balancing {
-    vip_vrrp_mode = "VIP_VRRP_INVALID"
+  blocked_services_choice = {
+    block_all_services = true
   }
-  // One of the arguments from this list "aws gcp baremetal gcp kvm nutanix oci openstack rseries vmware" must be set
 
-  gcp {
-    // One of the arguments from this list "not_managed" can be set
+  enterprise_proxy_choice = {
+    f5_proxy = true
+  }
 
-    not_managed {
+  node_ha_choice = {
+    enable_ha = true
+  }
 
-      node_list {
-        hostname = "gcp-tf-ctrl-0"
+  logs_receiver_choice = {
+    logs_streaming_disabled = true
+  }
 
-        interface_list {
-          dhcp_client = true
-          ethernet_interface {
-            device = "ens4"
-            mac    = "7c:1e:52:48:de:02"
-          }
+  load_balancing = {
+    vip_vrrp_mode = ["VIP_VRRP_DISABLE"]
+  }
 
-          // is_primary = true
-          name = "ens4"
-          network_option {
-            site_local_network = true
-          }
+  provider_choice = {
+    gcp = {
+      orchestration_choice = {
+        not_managed = {
+          node_list = [
+            {
+              hostname = "gcp-tf-ctrl-0"
+              type     = "Control"
+              interface_list = [
+                {
+                  name = "ens4"
+                  address_choice = {
+                    dhcp_client = true
+                  }
+                  interface_choice = {
+                    ethernet_interface = {
+                      device = "ens4"
+                      mac    = "7c:1e:52:48:de:02"
+                    }
+                  }
+                  network_option = {
+                    network_choice = {
+                      site_local_network = true
+                    }
+                  }
+                },
+                {
+                  name = "ens5"
+                  address_choice = {
+                    dhcp_client = true
+                  }
+                  interface_choice = {
+                    ethernet_interface = {
+                      device = "ens5"
+                      mac    = "60:45:bd:48:de:08"
+                    }
+                  }
+                  network_option = {
+                    network_choice = {
+                      site_local_inside_network = true
+                    }
+                  }
+                },
+              ]
+            },
+            {
+              hostname = "gcp-tf-ctrl-1"
+              type     = "Control"
+              interface_list = [
+                {
+                  name = "ens4"
+                  address_choice = {
+                    dhcp_client = true
+                  }
+                  interface_choice = {
+                    ethernet_interface = {
+                      device = "ens4"
+                      mac    = "7c:1e:52:48:de:12"
+                    }
+                  }
+                  network_option = {
+                    network_choice = {
+                      site_local_network = true
+                    }
+                  }
+                },
+                {
+                  name = "ens5"
+                  address_choice = {
+                    dhcp_client = true
+                  }
+                  interface_choice = {
+                    ethernet_interface = {
+                      device = "ens5"
+                      mac    = "60:45:bd:48:de:18"
+                    }
+                  }
+                  network_option = {
+                    network_choice = {
+                      site_local_inside_network = true
+                    }
+                  }
+                },
+              ]
+            },
+            {
+              hostname = "gcp-tf-ctrl-2"
+              type     = "Control"
+              interface_list = [
+                {
+                  name = "ens4"
+                  address_choice = {
+                    dhcp_client = true
+                  }
+                  interface_choice = {
+                    ethernet_interface = {
+                      device = "ens4"
+                      mac    = "7c:1e:52:48:de:22"
+                    }
+                  }
+                  network_option = {
+                    network_choice = {
+                      site_local_network = true
+                    }
+                  }
+                },
+                {
+                  name = "ens5"
+                  address_choice = {
+                    dhcp_client = true
+                  }
+                  interface_choice = {
+                    ethernet_interface = {
+                      device = "ens5"
+                      mac    = "60:45:bd:48:de:28"
+                    }
+                  }
+                  network_option = {
+                    network_choice = {
+                      site_local_inside_network = true
+                    }
+                  }
+                },
+              ]
+            },
+            {
+              hostname = "gcp-tf-wrkr-1"
+              type     = "Worker"
+              interface_list = [
+                {
+                  name = "ens4"
+                  address_choice = {
+                    dhcp_client = true
+                  }
+                  interface_choice = {
+                    ethernet_interface = {
+                      device = "ens4"
+                      mac    = "7c:1e:52:48:de:32"
+                    }
+                  }
+                  network_option = {
+                    network_choice = {
+                      site_local_network = true
+                    }
+                  }
+                },
+                {
+                  name = "ens5"
+                  address_choice = {
+                    dhcp_client = true
+                  }
+                  interface_choice = {
+                    ethernet_interface = {
+                      device = "ens5"
+                      mac    = "60:45:bd:48:de:38"
+                    }
+                  }
+                  network_option = {
+                    network_choice = {
+                      site_local_inside_network = true
+                    }
+                  }
+                },
+              ]
+            },
+          ]
         }
-
-        interface_list {
-          dhcp_client = true
-          ethernet_interface {
-            device = "ens5"
-            mac    = "60:45:bd:48:de:08"
-          }
-
-          // is_primary = true
-          name = "ens5"
-          network_option {
-            site_local_inside_network = true
-          }
-        }
-        type = "Control"
       }
-
-      node_list {
-        hostname = "gcp-tf-ctrl-1"
-
-        interface_list {
-          dhcp_client = true
-          ethernet_interface {
-            device = "ens4"
-            mac    = "7c:1e:52:48:de:12"
-          }
-
-          // is_primary = true
-          name = "ens4"
-          network_option {
-            site_local_network = true
-          }
-        }
-
-        interface_list {
-          dhcp_client = true
-          ethernet_interface {
-            device = "ens5"
-            mac    = "60:45:bd:48:de:18"
-          }
-
-          // is_primary = true
-          name = "ens5"
-          network_option {
-            site_local_inside_network = true
-          }
-        }
-        type = "Control"
-      }
-
-      node_list {
-        hostname = "gcp-tf-ctrl-2"
-
-        interface_list {
-          dhcp_client = true
-          ethernet_interface {
-            device = "ens4"
-            mac    = "7c:1e:52:48:de:22"
-          }
-
-          // is_primary = true
-          name = "ens4"
-          network_option {
-            site_local_network = true
-          }
-        }
-
-        interface_list {
-          dhcp_client = true
-          ethernet_interface {
-            device = "ens5"
-            mac    = "60:45:bd:48:de:28"
-          }
-
-          // is_primary = true
-          name = "ens5"
-          network_option {
-            site_local_inside_network = true
-          }
-        }
-        type = "Control"
-      }
-      node_list {
-        hostname = "gcp-tf-wrkr-1"
-
-        interface_list {
-          dhcp_client = true
-          ethernet_interface {
-            device = "ens4"
-            mac    = "7c:1e:52:48:de:32"
-          }
-
-          // is_primary = true
-          name = "ens4"
-          network_option {
-            site_local_network = true
-          }
-        }
-
-        interface_list {
-          dhcp_client = true
-          ethernet_interface {
-            device = "ens5"
-            mac    = "60:45:bd:48:de:38"
-          }
-
-          // is_primary = true
-          name = "ens5"
-          network_option {
-            site_local_inside_network = true
-          }
-        }
-        type = "Worker"
-      }
-
-
-
     }
   }
 
-
-  software_settings {
-    os {
-      operating_system_version = "9.2025.39"
+  software_settings = {
+    os = {
+      operating_system_version_choice = {
+        operating_system_version = "9.2025.39"
+      }
     }
-    sw {
-      volterra_software_version = "crt-20250701-0190"
+    sw = {
+      volterra_sw_version_choice = {
+        volterra_software_version = "crt-20250701-0190"
+      }
     }
   }
-
 }

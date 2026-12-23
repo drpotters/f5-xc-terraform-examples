@@ -1,12 +1,12 @@
 provider "kubernetes" {
-  alias = "eks"
+  alias                  = "eks"
   host                   = ("" != local.eks_cluster_host) ? local.eks_cluster_host : data.aws_eks_cluster.eks.endpoint
   cluster_ca_certificate = ("" != local.eks_cluster_ca_certificate) ? local.eks_cluster_ca_certificate : base64decode(data.aws_eks_cluster.eks.certificate_authority[0].data)
   token                  = data.aws_eks_cluster_auth.eks.token
 }
 
 provider "kubernetes" {
-  alias = "aks"
+  alias                  = "aks"
   host                   = data.azurerm_kubernetes_cluster.aks.kube_config[0].host
   username               = data.azurerm_kubernetes_cluster.aks.kube_config[0].username
   password               = data.azurerm_kubernetes_cluster.aks.kube_config[0].password
@@ -23,14 +23,14 @@ provider "kubernetes" {
 }
 
 provider "helm" {
-    kubernetes {
-      host                   = ("" != local.eks_cluster_host) ? local.eks_cluster_host : data.aws_eks_cluster.eks.endpoint
-      cluster_ca_certificate = ("" != local.eks_cluster_ca_certificate) ? local.eks_cluster_ca_certificate : base64decode(data.aws_eks_cluster.eks.certificate_authority[0].data)
-      token                  = data.aws_eks_cluster_auth.eks.token
-    }
+  kubernetes {
+    host                   = ("" != local.eks_cluster_host) ? local.eks_cluster_host : data.aws_eks_cluster.eks.endpoint
+    cluster_ca_certificate = ("" != local.eks_cluster_ca_certificate) ? local.eks_cluster_ca_certificate : base64decode(data.aws_eks_cluster.eks.certificate_authority[0].data)
+    token                  = data.aws_eks_cluster_auth.eks.token
+  }
 }
 
-provider "volterra" {
+provider "f5xc" {
   api_p12_file = var.xc_api_p12_file
   url          = var.xc_api_url
 }
@@ -50,7 +50,7 @@ provider "google" {
 provider "azurerm" {
   features {}
   resource_provider_registrations = "none"
-  
+
   client_id       = var.azure_client_id
   client_secret   = var.azure_client_secret
   subscription_id = var.azure_subscription_id

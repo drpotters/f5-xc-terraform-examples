@@ -9,7 +9,7 @@ locals {
   # XC WAF Protection
   #------------------------------------------------
 
-  xc_waf = ("true" == var.xc_waf) ? true : false
+  xc_waf             = ("true" == var.xc_waf) ? true : false
   xc_waf_policy_name = var.xc_waf_policy_name
 
   #------------------------------------------------
@@ -52,7 +52,7 @@ locals {
   registry_username    = var.registry_username
   registry_password    = var.registry_password
   registry_email       = var.registry_email
-  
+
   #------------------------------------------------
   # XC API Protection and Discovery
   #------------------------------------------------
@@ -64,7 +64,7 @@ locals {
   # AWS
   #------------------------------------------------
 
-  aws_site_name = ("" != var.prefix) ? format("%s-%s", var.prefix, var.aws_site_name) : var.aws_site_name
+  aws_site_name   = ("" != var.prefix) ? format("%s-%s", var.prefix, var.aws_site_name) : var.aws_site_name
   kubeconfig_name = format("%s-aws-kubeconfig", local.name)
   kubeconfig_data = nonsensitive(templatefile("templates/kubeconfig.tpl", {
     kubeconfig_name     = local.kubeconfig_name
@@ -79,7 +79,7 @@ locals {
   aws_origin_port   = ("" != var.nic_external_port) ? var.nic_external_port : "80"
   aws_origin_server = local.origin_nginx
   origin_nginx      = ("" != var.nic_external_name) ? var.nic_external_name : ""
-  dns_origin_pool   = local.origin_nginx != "" ? true : false 
+  dns_origin_pool   = local.origin_nginx != "" ? true : false
 
   eks_cluster_name           = var.eks_cluster_name
   eks_cluster_host           = var.eks_cluster_host
@@ -89,20 +89,20 @@ locals {
   # Azure
   #------------------------------------------------
 
-  azure_site_name           = ("" != var.prefix) ? format("%s-%s", var.prefix, var.azure_site_name) : var.azure_site_name
-  azure_resource_group_name = ("" != var.azure_resource_group_name) ? var.azure_resource_group_name : local.name
-  aks_cluster_name          = var.aks_cluster_name
+  azure_site_name            = ("" != var.prefix) ? format("%s-%s", var.prefix, var.azure_site_name) : var.azure_site_name
+  azure_resource_group_name  = ("" != var.azure_resource_group_name) ? var.azure_resource_group_name : local.name
+  aks_cluster_name           = var.aks_cluster_name
   azure_internal_subnet_name = var.azure_internal_subnet_name
-  azure_service_endpoint_ip = kubernetes_service.app2.status[0].load_balancer[0].ingress[0].ip
-  aks_origin_port           = kubernetes_service.app2.spec[0].port[0].port
+  azure_service_endpoint_ip  = kubernetes_service.app2.status[0].load_balancer[0].ingress[0].ip
+  aks_origin_port            = kubernetes_service.app2.spec[0].port[0].port
 
   #------------------------------------------------
   # GCP
   #------------------------------------------------
 
   gke_load_balancer_ip = kubernetes_ingress_v1.app3-ingress.status[0].load_balancer[0].ingress[0].ip
-  gke_cluster_name = var.gke_cluster_name
-  gcp_project_id = var.gcp_project_id
-  gcp_region = var.gcp_region
-  gcp_account_id = var.gcp_account_id
+  gke_cluster_name     = var.gke_cluster_name
+  gcp_project_id       = var.gcp_project_id
+  gcp_region           = var.gcp_region
+  gcp_account_id       = var.gcp_account_id
 }

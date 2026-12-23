@@ -3,7 +3,7 @@ resource "kubernetes_ingress_v1" "app-ingress" {
 
   wait_for_load_balancer = true
   metadata {
-    name = "app-ingress"
+    name      = "app-ingress"
     namespace = kubernetes_namespace.eks-app.metadata[0].name
     annotations = {
       "service.beta.kubernetes.io/aws-load-balancer-internal" = "true"
@@ -19,10 +19,10 @@ resource "kubernetes_ingress_v1" "app-ingress" {
           path = "/"
           backend {
             service {
-                name = kubernetes_service.main.metadata[0].name
-                port {
-                    number = 80
-                }
+              name = kubernetes_service.main.metadata[0].name
+              port {
+                number = 80
+              }
             }
           }
         }
@@ -30,10 +30,10 @@ resource "kubernetes_ingress_v1" "app-ingress" {
           path = "/files"
           backend {
             service {
-                name = kubernetes_service.backend.metadata[0].name
-                port {
-                    number = 80
-                }
+              name = kubernetes_service.backend.metadata[0].name
+              port {
+                number = 80
+              }
             }
           }
         }
@@ -90,11 +90,11 @@ resource "kubernetes_ingress_v1" "app-ingress" {
 
 resource "kubernetes_ingress_v1" "app3-ingress" {
   provider = kubernetes.gke
-  
+
   wait_for_load_balancer = true
   metadata {
-    name = "app3-ingress"
-    namespace = kubernetes_namespace.gke-app.metadata[0].name
+    name        = "app3-ingress"
+    namespace   = kubernetes_namespace.gke-app.metadata[0].name
     annotations = { "kubernetes.io/ingress.class" = "gce-internal" }
   }
   spec {
@@ -102,12 +102,12 @@ resource "kubernetes_ingress_v1" "app3-ingress" {
       // host = try(data.tfe_outputs.nap.values.external_name, data.tfe_outputs.nic.values.external_name)
       service {
         name = kubernetes_service.app3.metadata[0].name
-          port {
-            number = kubernetes_service.app3.spec[0].port[0].port
-          }
+        port {
+          number = kubernetes_service.app3.spec[0].port[0].port
+        }
       }
     }
   }
 
-  depends_on = [ kubernetes_deployment.app3, kubernetes_service.app3 ]
+  depends_on = [kubernetes_deployment.app3, kubernetes_service.app3]
 }

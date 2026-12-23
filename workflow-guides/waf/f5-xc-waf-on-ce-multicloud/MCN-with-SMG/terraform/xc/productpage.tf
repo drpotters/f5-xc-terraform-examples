@@ -1,10 +1,10 @@
 resource "kubernetes_deployment" "productpage_v1" {
-  provider = kubernetes.gke
-  depends_on  = [volterra_tf_params_action.apply_gcp_vpc]
+  provider   = kubernetes.gke
+  depends_on = [f5xc_tf_params_action.apply_gcp_vpc]
   metadata {
     name = "productpage-v1"
     labels = {
-      app = "productpage"
+      app     = "productpage"
       version = "v1"
     }
   }
@@ -14,7 +14,7 @@ resource "kubernetes_deployment" "productpage_v1" {
 
     selector {
       match_labels = {
-        app = "productpage"
+        app     = "productpage"
         version = "v1"
       }
     }
@@ -22,7 +22,7 @@ resource "kubernetes_deployment" "productpage_v1" {
     template {
       metadata {
         labels = {
-          app = "productpage"
+          app     = "productpage"
           version = "v1"
         }
       }
@@ -31,8 +31,8 @@ resource "kubernetes_deployment" "productpage_v1" {
         service_account_name = "bookinfo-productpage"
 
         container {
-          name  = "productpage"
-          image = "docker.io/istio/examples-bookinfo-productpage-v1:1.17.0"
+          name              = "productpage"
+          image             = "docker.io/istio/examples-bookinfo-productpage-v1:1.17.0"
           image_pull_policy = "IfNotPresent"
 
           port {

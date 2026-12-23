@@ -371,8 +371,8 @@ jobs:
       run:
         working-directory: "./f5/xc/azure-vnet-site"
     env:
-      VOLT_API_URL: ${{ secrets.XC_API_URL }}
-      VOLT_API_P12_FILE: "./api.p12"
+      F5XCProvider_URL: ${{ secrets.XC_API_URL }}
+      F5XCProvider_API_P12_FILE: "./api.p12"
       VES_P12_PASSWORD: ${{ secrets.XC_P12_PASSWORD }}
       ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
       ARM_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
@@ -421,7 +421,7 @@ jobs:
         id: backend
         run: |
           echo "${{secrets.XC_API_P12_FILE}}" | base64 -d > api.p12
-          echo VOLT_API_P12_FILE="$PWD/api.p12" >> "$GITHUB_ENV"
+          echo F5XCProvider_API_P12_FILE="$PWD/api.p12" >> "$GITHUB_ENV"
 
           cat > backend.tf << EOF
           terraform {

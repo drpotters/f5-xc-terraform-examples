@@ -1,33 +1,26 @@
-data "template_file" "aws_init_script" {
-  template = file("init-script.tpl")
-  vars = {
-    workload_name = format("AWS-%s", local.workload_name)
-  }
-}
-
 resource "aws_security_group" "test" {
   name        = format("%s-sg", local.workload_name)
   description = "SG to alllow traffic from the Azure VNet"
   vpc_id      = var.aws_vpc_id
 
   ingress {
-    from_port = "0"
-    to_port   = "0"
-    protocol  = "-1"
+    from_port   = "0"
+    to_port     = "0"
+    protocol    = "-1"
     cidr_blocks = [var.azure_vnet_cidr]
   }
 
   ingress {
-    from_port = "0"
-    to_port   = "0"
-    protocol  = "-1"
+    from_port   = "0"
+    to_port     = "0"
+    protocol    = "-1"
     cidr_blocks = [var.aws_vpc_cidr]
   }
 
   egress {
-    from_port = "0"
-    to_port   = "0"
-    protocol  = "-1"
+    from_port   = "0"
+    to_port     = "0"
+    protocol    = "-1"
     cidr_blocks = ["0.0.0.0/0"]
   }
 }
@@ -72,8 +65,10 @@ resource "aws_instance" "aws_test_vm" {
     device_index         = 0
   }
 
-  key_name  = aws_key_pair.test_vm_key.key_name
-  user_data = data.template_file.aws_init_script.rendered
+  key_name = aws_key_pair.test_vm_key.key_name
+  user_data = templatefile("init-script.tpl", {
+    workload_name = format("AWS-%s", local.workload_name)
+  })
 
   tags = {
     Name = format("%s-vm", local.workload_name)

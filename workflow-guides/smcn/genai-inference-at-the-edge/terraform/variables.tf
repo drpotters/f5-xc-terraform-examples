@@ -18,7 +18,7 @@ variable "project_prefix" {
 
 variable "xc_tenant" {
   type        = string
-  description = "Your F5 XC tenant name" 
+  description = "Your F5 XC tenant name"
 }
 
 variable "api_url" {

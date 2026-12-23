@@ -37,9 +37,9 @@ variable "azure_client_id" {
 
 variable "azure_client_secret" {
   description = "Optional. Azure Client Secret"
-  type      = string
-  sensitive = true
-  default   = null
+  type        = string
+  sensitive   = true
+  default     = null
 }
 
 variable "azure_cloud_credentials_name" {
@@ -56,13 +56,13 @@ variable "azure_cloud_credentials_name" {
 variable "location" {
   description = "The location/region where the VNET will be created. Changing this forces a new resource to be created."
   type        = string
-  nullable = false
+  nullable    = false
 }
 
 variable "resource_group_name" {
   description = "The name of the resource group in which to create the VNET. Changing this forces a new resource to be created."
-  type     = string
-  nullable = false
+  type        = string
+  nullable    = false
 }
 
 variable "create_vnet" {

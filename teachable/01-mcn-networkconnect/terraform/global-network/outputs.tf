@@ -20,17 +20,17 @@ output "aws_vm_private_ip" {
 }
 
 output "global_vn_name" {
-  value       = volterra_virtual_network.global_vn.name
+  value       = f5xc_virtual_network.global_vn.name
   description = "Global VN Name"
 }
 
 output "global_vn_namespace" {
-  value       = volterra_virtual_network.global_vn.namespace
+  value       = f5xc_virtual_network.global_vn.namespace
   description = "Global VN Namespace"
 }
 
 output "ssh_host" {
-  value       = format("ves-io-%s.ac.vh.ves.io", volterra_tcp_loadbalancer.azure_ssh_access.id)
+  value       = format("ves-io-%s.ac.vh.ves.io", f5xc_tcp_loadbalancer.azure_ssh_access.uid)
   description = "SSH Host"
 }
 

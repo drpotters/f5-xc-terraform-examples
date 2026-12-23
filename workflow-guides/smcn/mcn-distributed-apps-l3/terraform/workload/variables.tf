@@ -90,8 +90,8 @@ variable "use_private_registry" {
   description = "Whether to use an optional private docker registry to pull the app workload container images"
 }
 variable "registry_server" {
-  type = string
-  default = "registry.gitlab.com"
+  type        = string
+  default     = "registry.gitlab.com"
   description = "FQDN of the docker registry server"
 }
 variable "registry_username" {
@@ -131,7 +131,7 @@ variable "xc_mud" {
 
 # XC AI/ML Settings for MUD, APIP - NOTE: Only set if using AI/ML settings from the shared namespace
 variable "xc_app_type" {
-  type        = list
+  type        = list(any)
   description = "Set Apptype for shared AI/ML"
   default     = []
 }
@@ -143,22 +143,22 @@ variable "xc_multi_lb" {
 
 #XC DDoS Protection
 variable "xc_ddos_def" {
-  type = string
+  type        = string
   description = "Enable XC DDoS Protection"
-  default = "false"
+  default     = "false"
 }
 #XC DDoS Protection
 variable "xc_ddos_pro" {
-  type = string
+  type        = string
   description = "Enable XC DDoS Protection"
-  default = "false"
+  default     = "false"
 }
 
 #XC Bot Defense
 variable "xc_bot_def" {
-  type = string
+  type        = string
   description = "Enable XC Bot Defense"
-  default = "false"
+  default     = "false"
 }
 
 #XC API Protection and Discovery
@@ -201,9 +201,9 @@ variable "azure_client_id" {
 
 variable "azure_client_secret" {
   description = "Optional. Azure Client Secret"
-  type      = string
-  sensitive = true
-  default   = null
+  type        = string
+  sensitive   = true
+  default     = null
 }
 
 #------------------------------------------------

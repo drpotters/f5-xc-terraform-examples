@@ -15,12 +15,12 @@ resource "kubernetes_config_map_v1_data" "coredns_eks" {
   provider = kubernetes.eks
 
   metadata {
-    name = "coredns"
+    name      = "coredns"
     namespace = "kube-system"
   }
   force = true
 
-  data = tomap({"Corefile" = <<-EOT
+  data = tomap({ "Corefile" = <<-EOT
     .:53 {
         errors
         health {
@@ -62,7 +62,7 @@ resource "kubernetes_deployment" "bookinfo_product" {
   provider = kubernetes.eks
 
   metadata {
-    name = "productpage-v1"
+    name      = "productpage-v1"
     namespace = local.eks_namespace
 
     labels = {
@@ -88,8 +88,8 @@ resource "kubernetes_deployment" "bookinfo_product" {
       spec {
         service_account_name = "bookinfo-productpage"
         container {
-          name    = "productpage"
-          image   = "docker.io/istio/examples-bookinfo-productpage-v1:1.19.1"
+          name              = "productpage"
+          image             = "docker.io/istio/examples-bookinfo-productpage-v1:1.19.1"
           image_pull_policy = "IfNotPresent"
           port {
             container_port = 9080
@@ -129,7 +129,7 @@ resource "kubernetes_service" "bookinfo_product" {
     labels = {
       app     = "productpage"
       service = "productpage"
-    
+
     }
   }
   spec {

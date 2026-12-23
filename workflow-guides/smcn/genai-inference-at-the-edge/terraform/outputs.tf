@@ -1,5 +1,5 @@
 output "xc_lb_name" {
-  value = nonsensitive(volterra_http_loadbalancer.lb_https.name)
+  value = nonsensitive(f5xc_http_loadbalancer.lb_https.name)
 }
 
 output "endpoint" {

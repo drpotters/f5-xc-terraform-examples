@@ -17,14 +17,6 @@ data "aws_ami" "smsv2" {
   }
 }
 
-data "template_file" "vpm_config_data" {
-  count         = var.ec2_workers_count
-  template      = "${file("${path.module}/templates/cloud-config-base.tmpl")}"
-  vars          = {
-      cluster_token = "${var.cluster_token}"
-  }
-}
-
 data "aws_security_group" "sm_sg" {
   id = var.sm_security_group
 }
@@ -81,7 +73,9 @@ resource "aws_instance" "sm2_worker_instances" {
     device_index         = 1
   }
 
-  user_data = data.template_file.vpm_config_data[count.index].rendered
+  user_data = templatefile("${path.module}/templates/cloud-config-base.tmpl", {
+    cluster_token = var.cluster_token
+  })
 
   tags = {
     Name = "${local.project_prefix}-${var.randomid}-worker-${count.index}"

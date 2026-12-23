@@ -31,11 +31,6 @@ data "aws_ami" "ubuntu" {
   }
 }
 
-# load the cloud-init template for client instances.
-data "template_file" "cloud_init" {
-  template = file("${path.module}/templates/cloud-init.yaml")
-}
-
 # Network interface for client instances created in the same SMv2 VPC, with one public and one private interface per client instance. The public interfaces will be associated with Elastic IPs for external access, while the private interfaces will allow communication within the VPC and with the server instances.
 resource "aws_network_interface" "sm_client_public_eni" {
   count           = var.client_ec2_instances_count
@@ -116,7 +111,7 @@ resource "aws_instance" "smv2_client_instances" {
     device_index         = 1
   }
 
-  user_data = data.template_file.cloud_init.rendered
+  user_data = templatefile("${path.module}/templates/cloud-init.yaml", {})
 
   key_name = aws_key_pair.smv2_client_key.key_name
 

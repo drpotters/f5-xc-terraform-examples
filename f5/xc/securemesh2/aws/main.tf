@@ -21,14 +21,6 @@ data "aws_ami" "smsv2" {
   }
 }
 
-data "template_file" "vpm_config_data" {
-  count         = var.ec2_instances_count
-  template      = "${file("${path.module}/templates/cloud-config-base.tmpl")}"
-  vars          = {
-      cluster_token = "${var.cluster_token}"
-  }
-}
-
 resource "aws_instance" "sm_ec2_instances" {
   count         = var.ec2_instances_count
   ami           = data.aws_ami.smsv2.id
@@ -47,7 +39,9 @@ resource "aws_instance" "sm_ec2_instances" {
     device_index         = 1
   }
 
-  user_data = data.template_file.vpm_config_data[count.index].rendered
+  user_data = templatefile("${path.module}/templates/cloud-config-base.tmpl", {
+    cluster_token = var.cluster_token
+  })
 
   tags = {
     Name = "${local.project_prefix}-${random_id.rand_id.hex}-${count.index}"
